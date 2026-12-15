@@ -1,0 +1,1451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087A50">
+  <meta name="description" content="AUREVEST explores digital asset investment opportunities through technology-driven strategies, transparency and responsible risk management.">
+  <title>AUREVEST | Digital Asset Investment</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --emerald: #087A50;
+      --emerald-dark: #056440;
+      --emerald-light: #E7F4ED;
+      --grey: #EEF1F0;
+      --white: #FFFFFF;
+      --gold: #C6A45E;
+      --navy: #34465B;
+      --text: #526171;
+      --border: #E3E9E6;
+      --shadow: 0 15px 45px rgba(31, 59, 46, .08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
+
+    .announcement {
+      background: var(--emerald-dark);
+      color: white;
+      text-align: center;
+      padding: 9px 15px;
+      font-size: 12px;
+      letter-spacing: .2px;
+    }
+
+    header {
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .navbar {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--navy);
+    }
+
+    .brand-mark {
+      width: 39px;
+      height: 39px;
+      background: var(--emerald);
+      color: white;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 800;
+      position: relative;
+      box-shadow: 0 5px 15px rgba(8,122,80,.2);
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-top: 2px solid var(--gold);
+      border-right: 2px solid var(--gold);
+      top: 7px;
+      right: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .nav-links a:hover {
+      color: var(--emerald);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 9px;
+      padding: 14px 23px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: white;
+      box-shadow: 0 7px 18px rgba(8,122,80,.17);
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--navy);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: var(--emerald-light);
+      color: var(--emerald);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 21px;
+    }
+
+    /* HERO */
+
+    .hero {
+      background:
+        radial-gradient(circle at 80% 25%, rgba(198,164,94,.15), transparent 27%),
+        linear-gradient(115deg, #F4F7F5 0%, #FFFFFF 55%, #EAF4EE 100%);
+      padding: 85px 0 95px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--emerald);
+      background: var(--emerald-light);
+      border: 1px solid #D7EBDD;
+      border-radius: 30px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow span {
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Manrope', sans-serif;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(39px, 5vw, 63px);
+      letter-spacing: -2.5px;
+      color: var(--navy);
+      margin-bottom: 22px;
+    }
+
+    h1 span {
+      color: var(--emerald);
+    }
+
+    .hero-copy {
+      max-width: 530px;
+      color: var(--text);
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-bottom: 24px;
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: #74818D;
+    }
+
+    .hero-visual {
+      min-height: 420px;
+      border-radius: 24px;
+      background:
+        linear-gradient(145deg, rgba(5,100,64,.15), rgba(198,164,94,.1)),
+        url("https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1100&q=85") center/cover;
+      position: relative;
+      box-shadow: var(--shadow);
+      border: 7px solid white;
+    }
+
+    .visual-card {
+      position: absolute;
+      background: rgba(255,255,255,.96);
+      border: 1px solid rgba(255,255,255,.7);
+      padding: 19px;
+      border-radius: 15px;
+      box-shadow: 0 12px 35px rgba(0,0,0,.12);
+    }
+
+    .visual-card.top {
+      top: 25px;
+      left: -25px;
+    }
+
+    .visual-card.bottom {
+      right: -20px;
+      bottom: 25px;
+    }
+
+    .visual-label {
+      font-size: 11px;
+      color: #78838D;
+      margin-bottom: 5px;
+    }
+
+    .visual-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .gold-line {
+      height: 3px;
+      width: 35px;
+      background: var(--gold);
+      margin-top: 10px;
+      border-radius: 5px;
+    }
+
+    /* TRUST STRIP */
+
+    .trust-strip {
+      border-bottom: 1px solid var(--border);
+      padding: 24px 0;
+      background: white;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+
+    .trust-item {
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .trust-item span {
+      display: block;
+      color: var(--emerald);
+      font-size: 21px;
+      margin-bottom: 5px;
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 48px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 15px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(29px, 4vw, 41px);
+      margin-bottom: 15px;
+      letter-spacing: -1px;
+    }
+
+    .section-heading p {
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    /* FEATURES */
+
+    .features {
+      background: var(--grey);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      transition: .2s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-icon {
+      width: 49px;
+      height: 49px;
+      display: grid;
+      place-items: center;
+      background: var(--emerald-light);
+      color: var(--emerald);
+      border-radius: 12px;
+      font-size: 23px;
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      margin-bottom: 11px;
+    }
+
+    .feature-card p {
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .about-visual {
+      min-height: 390px;
+      border-radius: 20px;
+      background:
+        linear-gradient(rgba(5,70,47,.15), rgba(5,70,47,.15)),
+        url("https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=1000&q=85") center/cover;
+    }
+
+    .about-content h2 {
+      font-size: 38px;
+      margin: 15px 0;
+      letter-spacing: -1px;
+    }
+
+    .about-content p {
+      color: var(--text);
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 23px 0;
+    }
+
+    .check-list li {
+      padding: 9px 0;
+      font-size: 14px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      color: var(--emerald);
+      font-weight: 800;
+      margin-right: 11px;
+    }
+
+    /* HOW IT WORKS */
+
+    .how {
+      background: #F7F9F8;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .step {
+      padding: 25px 20px;
+      background: white;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .step-number {
+      width: 37px;
+      height: 37px;
+      background: var(--emerald);
+      color: white;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .step h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    /* MINIMUM */
+
+    .minimum-section {
+      background: var(--emerald);
+      color: white;
+      text-align: center;
+      padding: 65px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .minimum-section::before,
+    .minimum-section::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      width: 300px;
+      height: 300px;
+    }
+
+    .minimum-section::before {
+      top: -200px;
+      left: -70px;
+    }
+
+    .minimum-section::after {
+      bottom: -220px;
+      right: -50px;
+    }
+
+    .minimum-section h2 {
+      font-size: 35px;
+      margin-bottom: 10px;
+    }
+
+    .minimum-amount {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(45px, 7vw, 65px);
+      font-weight: 800;
+      color: #F2D99E;
+      margin: 15px 0;
+    }
+
+    .minimum-section p {
+      max-width: 620px;
+      margin: auto;
+      color: rgba(255,255,255,.85);
+      font-size: 14px;
+    }
+
+    .minimum-section .small-print {
+      font-size: 11px;
+      margin-top: 17px;
+    }
+
+    /* TRANSPARENCY */
+
+    .transparency-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .transparency-card {
+      border: 1px solid var(--border);
+      padding: 27px;
+      border-radius: 14px;
+    }
+
+    .transparency-card h3 {
+      font-size: 17px;
+      margin: 12px 0;
+    }
+
+    .transparency-card p {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .transparency-card .feature-icon {
+      margin-bottom: 10px;
+    }
+
+    /* FAQ */
+
+    .faq {
+      background: var(--grey);
+    }
+
+    .faq-list {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    details {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 12px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--navy);
+    }
+
+    details p {
+      padding-top: 13px;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    /* CONTACT */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 45px;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-size: 35px;
+      margin: 15px 0;
+    }
+
+    .contact-info p {
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .contact-form {
+      background: #F7F9F8;
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 17px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #DDE5E0;
+      border-radius: 8px;
+      background: white;
+      font: inherit;
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .form-note {
+      font-size: 11px;
+      color: #74818D;
+      margin-top: 12px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #263849;
+      color: white;
+      padding: 55px 0 22px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 35px;
+    }
+
+    footer .brand {
+      color: white;
+      margin-bottom: 17px;
+    }
+
+    footer p {
+      color: #B9C5CE;
+      font-size: 13px;
+      max-width: 350px;
+    }
+
+    footer h3 {
+      font-size: 15px;
+      margin-bottom: 17px;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 10px;
+      color: #B9C5CE;
+      font-size: 13px;
+    }
+
+    .footer-links a:hover {
+      color: #F2D99E;
+    }
+
+    .legal {
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding-top: 22px;
+      color: #B9C5CE;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .copyright {
+      margin-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      color: #B9C5CE;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 850px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        padding: 22px 5%;
+        background: white;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .navbar > .btn {
+        display: none;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+
+      .hero-visual {
+        min-height: 340px;
+      }
+
+      .feature-grid,
+      .transparency-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 560px) {
+      section {
+        padding: 65px 0;
+      }
+
+      .feature-grid,
+      .transparency-grid,
+      .steps,
+      .trust-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .hero-visual {
+        min-height: 280px;
+      }
+
+      .visual-card.top {
+        left: -8px;
+      }
+
+      .visual-card.bottom {
+        right: -8px;
+      }
+
+      .about-content h2 {
+        font-size: 30px;
+      }
+
+      .footer-grid {
+        gap: 30px;
+      }
+
+      .minimum-section h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    AUREVEST — Exploring opportunities in digital asset investment.
+  </div>
+
+  <header>
+    <div class="container navbar">
+
+      <a href="#" class="brand">
+        <span class="brand-mark">A</span>
+        AUREVEST
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#approach">Our Approach</a>
+        <a href="#how">How It Works</a>
+        <a href="#transparency">Transparency</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a href="#contact" class="btn btn-primary">Investor Enquiry →</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        ☰
+      </button>
+
+    </div>
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="container hero-grid">
+
+      <div>
+        <div class="eyebrow">
+          <span></span>
+          Digital Asset Investment
+        </div>
+
+        <h1>
+          A Smarter Perspective on
+          <span>Digital Assets.</span>
+        </h1>
+
+        <p class="hero-copy">
+          Discover a technology-driven approach to digital asset
+          investment, built around disciplined strategies,
+          transparency and responsible risk management.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#approach" class="btn btn-primary">
+            Explore Our Approach →
+          </a>
+
+          <a href="#about" class="btn btn-outline">
+            Discover AUREVEST
+          </a>
+        </div>
+
+        <p class="hero-note">
+          Digital asset investing involves risk. Returns are not guaranteed.
+        </p>
+      </div>
+
+      <div class="hero-visual">
+
+        <div class="visual-card top">
+          <div class="visual-label">Investment philosophy</div>
+          <div class="visual-value">Strategy First</div>
+          <div class="gold-line"></div>
+        </div>
+
+        <div class="visual-card bottom">
+          <div class="visual-label">Our focus</div>
+          <div class="visual-value">Transparency</div>
+          <div class="gold-line"></div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+
+  <div class="trust-strip">
+    <div class="container trust-grid">
+
+      <div class="trust-item">
+        <span>◈</span>
+        Digital Asset Focus
+      </div>
+
+      <div class="trust-item">
+        <span>◎</span>
+        Strategy-Led Approach
+      </div>
+
+      <div class="trust-item">
+        <span>◇</span>
+        Transparent Reporting
+      </div>
+
+      <div class="trust-item">
+        <span>⌘</span>
+        Technology-Driven
+      </div>
+
+    </div>
+  </div>
+
+  <!-- APPROACH -->
+
+  <section class="features" id="approach">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">
+          <span></span>
+          Our Investment Approach
+        </div>
+
+        <h2>Built Around a Disciplined Approach.</h2>
+
+        <p>
+          Digital asset markets require research, risk awareness
+          and thoughtful decision-making. Our approach is designed
+          around these principles.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+
+        <div class="feature-card">
+          <div class="feature-icon">◈</div>
+          <h3>Digital Asset Strategies</h3>
+          <p>
+            Explore investment strategies involving digital assets
+            and cryptocurrency markets, subject to applicable
+            investment mandates and permissions.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⌁</div>
+          <h3>Market Research</h3>
+          <p>
+            Research-led decision-making designed to evaluate
+            market conditions, opportunities and potential risks.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">◇</div>
+          <h3>Risk Awareness</h3>
+          <p>
+            An investment approach that recognises market volatility,
+            potential losses and the importance of risk management.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+    <div class="container about-grid">
+
+      <div class="about-visual"></div>
+
+      <div class="about-content">
+
+        <div class="eyebrow">
+          <span></span>
+          About AUREVEST
+        </div>
+
+        <h2>Investing With a Clearer Perspective.</h2>
+
+        <p>
+          AUREVEST is being developed around opportunities in
+          digital finance and cryptocurrency markets.
+        </p>
+
+        <p>
+          Our vision is to combine technology, research and
+          disciplined investment processes to create a transparent
+          experience for eligible investors.
+        </p>
+
+        <ul class="check-list">
+          <li>Technology-driven investment processes</li>
+          <li>Clear investment information</li>
+          <li>Responsible risk communication</li>
+          <li>Investor-focused reporting</li>
+        </ul>
+
+        <a href="#contact" class="btn btn-primary">
+          Contact AUREVEST →
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+
+  <section class="how" id="how">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">
+          <span></span>
+          The Process
+        </div>
+
+        <h2>How the Investment Process Works.</h2>
+
+        <p>
+          A transparent onboarding journey designed to help
+          prospective investors understand the process before
+          making any investment decision.
+        </p>
+      </div>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-number">01</div>
+          <h3>Explore</h3>
+          <p>
+            Learn about AUREVEST, its investment approach,
+            terms and associated risks.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">02</div>
+          <h3>Apply</h3>
+          <p>
+            Submit an enquiry and complete applicable
+            investor eligibility and identity checks.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">03</div>
+          <h3>Review</h3>
+          <p>
+            Review the offering documents, fees, custody
+            arrangements and investment conditions.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">04</div>
+          <h3>Proceed</h3>
+          <p>
+            Complete approved onboarding and funding
+            steps only when the investment platform is authorised.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MINIMUM INVESTMENT -->
+
+  <section class="minimum-section">
+    <div class="container">
+
+      <h2>Accessible Investment Opportunities.</h2>
+
+      <div class="minimum-amount">$20</div>
+
+      <p>
+        Proposed minimum investment. The actual minimum,
+        eligibility requirements and investment terms will be
+        confirmed in the final legally approved offering documents.
+      </p>
+
+      <p class="small-print">
+        This is not an open deposit offer. Investment onboarding
+        is not currently activated through this website.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- TRANSPARENCY -->
+
+  <section id="transparency">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">
+          <span></span>
+          Investor Confidence
+        </div>
+
+        <h2>Transparency Matters.</h2>
+
+        <p>
+          Investors should be able to understand how their
+          investment is managed, valued and reported.
+        </p>
+      </div>
+
+      <div class="transparency-grid">
+
+        <div class="transparency-card">
+          <div class="feature-icon">▤</div>
+          <h3>Clear Information</h3>
+          <p>
+            Access relevant investment documents, disclosures,
+            fee information and investment terms.
+          </p>
+        </div>
+
+        <div class="transparency-card">
+          <div class="feature-icon">◉</div>
+          <h3>Custody Information</h3>
+          <p>
+            Understand who holds investor assets, how they are
+            safeguarded and which arrangements apply.
+          </p>
+        </div>
+
+        <div class="transparency-card">
+          <div class="feature-icon">↗</div>
+          <h3>Performance Reporting</h3>
+          <p>
+            Review investment valuations and performance reporting
+            based on documented, verifiable information.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+
+  <section class="faq" id="faq">
+    <div class="container">
+
+      <div class="section-heading">
+        <div class="eyebrow">
+          <span></span>
+          Frequently Asked Questions
+        </div>
+
+        <h2>Questions About AUREVEST.</h2>
+
+        <p>
+          Important information for prospective investors.
+        </p>
+      </div>
+
+      <div class="faq-list">
+
+        <details>
+          <summary>What is AUREVEST?</summary>
+          <p>
+            AUREVEST is a digital asset investment platform concept
+            focused on technology-driven investment opportunities
+            and transparent investor information.
+          </p>
+        </details>
+
+        <details>
+          <summary>What is the proposed minimum investment?</summary>
+          <p>
+            The proposed minimum is $20. The actual minimum will
+            depend on the final offering documents and applicable
+            investor eligibility requirements.
+          </p>
+        </details>
+
+        <details>
+          <summary>Are investment returns guaranteed?</summary>
+          <p>
+            No. Digital asset markets are volatile. Investment
+            returns can vary, and investors may lose some or all
+            of their invested capital.
+          </p>
+        </details>
+
+        <details>
+          <summary>How are investor assets held?</summary>
+          <p>
+            The custody arrangements, responsible providers and
+            applicable safeguards must be disclosed in the final
+            investment documentation before deposits are accepted.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I connect my cryptocurrency wallet?</summary>
+          <p>
+            Wallet onboarding is not currently activated on this
+            website. Any future wallet connection will be subject
+            to approved custody, security and compliance arrangements.
+          </p>
+        </details>
+
+        <details>
+          <summary>How can I contact AUREVEST?</summary>
+          <p>
+            Submit an investor enquiry using the contact form below.
+          </p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+    <div class="container contact-grid">
+
+      <div class="contact-info">
+
+        <div class="eyebrow">
+          <span></span>
+          Get in Touch
+        </div>
+
+        <h2>Start a Conversation With AUREVEST.</h2>
+
+        <p>
+          Interested in learning more about our investment approach?
+          Send an enquiry and our team can follow up with further
+          information when available.
+        </p>
+
+      </div>
+
+      <form class="contact-form" id="enquiryForm">
+
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name"
+                 placeholder="Your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email"
+                 placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="interest">What are you interested in?</label>
+          <select id="interest" name="interest" required>
+            <option value="">Select an option</option>
+            <option>Investment information</option>
+            <option>Company information</option>
+            <option>Partnership opportunities</option>
+            <option>Other enquiry</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message"
+                    placeholder="How can we help?"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          Submit Enquiry →
+        </button>
+
+        <p class="form-note" id="formMessage">
+          This demonstration form opens an email draft.
+          It does not submit or store information on a server.
+        </p>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div>
+          <a href="#" class="brand">
+            <span class="brand-mark">A</span>
+            AUREVEST
+          </a>
+
+          <p>
+            Exploring opportunities in digital finance and
+            cryptocurrency through technology-driven investment
+            solutions. Invest. Grow. Prosper.
+          </p>
+        </div>
+
+        <div>
+          <h3>Explore</h3>
+
+          <div class="footer-links">
+            <a href="#about">About AUREVEST</a>
+            <a href="#approach">Our Approach</a>
+            <a href="#how">How It Works</a>
+            <a href="#faq">Frequently Asked Questions</a>
+          </div>
+        </div>
+
+        <div>
+          <h3>Information</h3>
+
+          <div class="footer-links">
+            <a href="#risk">Risk Disclosure</a>
+            <a href="#risk">Privacy Policy</a>
+            <a href="#risk">Terms of Use</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="legal" id="risk">
+
+        <strong>Investment Risk Disclosure</strong><br>
+
+        Digital assets are highly volatile and involve substantial
+        risk. Their value can fluctuate significantly, and investors
+        may lose some or all of their capital. Past performance,
+        where available, does not guarantee future results.
+        No investment return is guaranteed.
+
+        <br><br>
+
+        The information on this website is for general informational
+        purposes only. It is not an offer to sell, or a solicitation
+        to buy, securities or investment products. Any offering
+        must be made through legally appropriate documentation
+        and in compliance with applicable laws.
+
+        <br><br>
+
+        AUREVEST must publish accurate company, regulatory,
+        custody and service-provider information before accepting
+        investments. Website content does not establish that
+        AUREVEST is registered, licensed or authorised.
+
+      </div>
+
+      <div class="copyright">
+        <span>© <span id="year"></span> AUREVEST. All rights reserved.</span>
+        <span>Invest. Grow. Prosper.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+      });
+    });
+
+    // Automatic copyright year
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // Investor enquiry email draft
+    // Replace this with AUREVEST's verified business email.
+    const BUSINESS_EMAIL = "YOUR-EMAIL@example.com";
+
+    document.getElementById("enquiryForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const interest = document.getElementById("interest").value;
+      const message = document.getElementById("message").value.trim();
+
+      const subject = encodeURIComponent("AUREVEST Investor Enquiry");
+      const body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\nInterest: " + interest +
+        "\nMessage: " + message
+      );
+
+      window.location.href =
+        "mailto:" + BUSINESS_EMAIL +
+        "?subject=" + subject +
+        "&body=" + body;
+    });
+  </script>
+
+</body>
+</html>
